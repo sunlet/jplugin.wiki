@@ -51,40 +51,7 @@ JPlugin借鉴Eclipse设计思想，引入到服务端（Server Side），希望�
 			<scope>test</scope>
 		</dependency>
 
-#3.相关配置文件
-##数据库配置
-数据库配置文件部署以后发布在在WEB-INF/classes/config目录下面。
-
-    #jdbc driver class name
-    driverClassName=com.mysql.jdbc.Driver
-    #the database url
-    url=jdbc:mysql://localhost:3306/weapp?useUnicode=true&amp;characterEncoding=utf8
-    
-    dbuser=root
-    dbpassword=toor
-    
-    maxActive=100 
-    #max idle connections 
-    maxIdle=50
-    #max wait seconds till time out
-    maxWait=2000
-
-##日志配置
-日志配置文件在  WEB-INF/classes/config/log4j.properties，默认配置如下，一般无需修改。另外，Jplugin体系支持专用的单独日志文件，请在后面“日志”章节查看。
-	
-    log4j.rootLogger=ERROR, root,stdout
-    log4j.appender.root=org.apache.log4j.DailyRollingFileAppender
-    log4j.appender.root.file=${work-dir}/logs/root
-    log4j.appender.root.DatePattern='.'yyyy-MM-dd'.log'
-    log4j.appender.root.layout=org.apache.log4j.PatternLayout
-    log4j.appender.root.layout.ConversionPattern=%d %-5p %F %L - %m%n
-    
-    log4j.appender.stdout=org.apache.log4j.ConsoleAppender
-    log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
-    log4j.appender.stdout.layout.ConversionPattern=%p [%c] %m%n
-    
-##Plugin注册配置
-WEB-INF/classes/config/plugin.cfg文件注册一个或者多个Plugin类。在“Plugin与Plugin注册”章节有详细介绍。
+#[3.相关配置文件](https://github.com/sunlet/jplugin/wiki/%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
 
 #[4.Plugin与Plugin的注册](https://github.com/sunlet/jplugin/wiki/Plugin%E4%B8%8EPlugin%E7%9A%84%E6%B3%A8%E5%86%8C)
 
