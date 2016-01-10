@@ -107,12 +107,15 @@ Plugin分两类：系统级Plugin、用户级Plugin。系统级Plugin为框架�
 
 
 #5.Web控制器
-	Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的Web控制器，基础Web控制器和扩展Web控制器。
-	基础Web控制器
-	基础Web控制器不需要继承任何父类，但是每个方法都需要传入HttpServletRequest和HttpServletResponse对象作为参数。下例支持 http://xxxxx/custbasic.do 访问：
 
-	Plugin.java这样写：
-public class Plugin extends AbstractPlugin{
+Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的Web控制器，基础Web控制器和扩展Web控制器。
+
+##基础Web控制器
+
+基础Web控制器不需要继承任何父类，但是每个方法都需要传入HttpServletRequest和HttpServletResponse对象作为参数。下例支持 http://xxxxx/custbasic.do 访问：
+
+    Plugin.java这样写：
+    public class Plugin extends AbstractPlugin{
 	public Plugin(){
 			ExtensionWebHelper.addWebControllerExtension(this, "/custbasic", CustomerControllerBasic.class);
 	}
@@ -122,22 +125,23 @@ public class Plugin extends AbstractPlugin{
 	public int getPrivority() {
 		return 0;
 	}
-}
+    }
 
-CustomerControllerBasic.java：
-public class CustomerControllerBasic {
+    CustomerControllerBasic.java：
+    public class CustomerControllerBasic {
 	public void list(HttpServletRequest req,HttpServletResponse res) {
        。。。。。。
 	}
-}
+    }
 
-扩展Web控制器
+##扩展Web控制器
+
 扩展Web控制器需要继承AbstractExController父类，每个方法都不需要参数。下例支持 http://xxxxx/list.do 访问：
 
-	Plugin.java这样写：
-public class Plugin extends AbstractPlugin{
+    Plugin.java这样写：
+    public class Plugin extends AbstractPlugin{
 	public Plugin(){
-ExtensionWebHelper.addWebExControllerExtension(this, "/cust", CustomerController.class);
+            ExtensionWebHelper.addWebExControllerExtension(this, "/cust", CustomerController.class);
 	}
 	public void init() {
 	}
@@ -145,69 +149,71 @@ ExtensionWebHelper.addWebExControllerExtension(this, "/cust", CustomerController
 	public int getPrivority() {
 		return 0;
 	}
-}
+    }
 
-CustomerControllerBasic.java：
-public class CustomerControllerBasic extends AbstractExController{
+    CustomerControllerBasic.java：
+    public class CustomerControllerBasic extends AbstractExController{
 	
 	public void list() {
          //可以调用getParam, getAttr,setAttr等父类方法
          //可以调用renderJsp、renderJson等方法
 	}
-}
+    }
 
 #6.开发和使用服务
+
 如果想发布一些Singleton的服务，并通过ServiceFacotory.getService()方法获取到，可以先在Plugin类中把服务扩展出去，然后所有的代码中都可以使用了：比如在Plugin类构造函数中加入如下代码片段：
-ExtensionServiceHelper.addServiceExtension(this,”s1” , MyService.class);
+    ExtensionServiceHelper.addServiceExtension(this,”s1” , MyService.class);
 然后在需要的地方，就可以用ServiceFactory.getService("s1",MyService.class);
 
-注意：
+##注意：
 ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFactory.getService(cls.getName(),cls);
 所以，鼓励把服务的实现和接口分离。然后，把注册的服务名字定位接口类的全名。如此就可以用 ServiceFactory.getService(接口类) 来获取服务了。
 
 #7.开发和使用业务规则服务
-关于业务规则服务：
+##关于业务规则服务：
 	业务规则服务运行过程中被系统拦截，并增加事务和日志等必要内容，日志通过Annotation来标记。
 	业务规则服务必须有一个接口和实现类，接口中需要对每一个方法用@Rule的标记进行标记。一般有两种用法；
 	不进行事务控制：	@Rule
 	进行事务控制：	@Rule(methodType=TxType.REQUIRED)
 
-业务规则服务注册：
+##业务规则服务注册：
 在Plugin类构造函数中加入代码片段：
-ExtensionCtxHelper.addRuleExtension(this, ICustomerService.class.getName(), ICustomerService.class, CustomerServiceImpl.class);
+    ExtensionCtxHelper.addRuleExtension(this, ICustomerService.class.getName(), ICustomerService.class, CustomerServiceImpl.class);
 
-业务规则服务使用：
-ICustomerService svc = RuleServiceFactory.getRuleService(ICustomerService.class);
+##业务规则服务使用：
+    ICustomerService svc = RuleServiceFactory.getRuleService(ICustomerService.class);
 
-业务规则服务的日志记录：
+##业务规则服务的日志记录：
 业务规则服务运行过程中，默认记录在日志：${tomcatdir}/nswork/logs/rulelog.log当中。记录了规则的执行、消耗的事件、事务有无完成等。
 
 #8.使用日志
-日志文件说明
-文件名	日志内容
-Root	一般日志
-Rulelog.log	记录业务规则日志
-Request.log	记录请求日志
+##日志文件说明
+    文件名	日志内容
+    Root	一般日志
+    Rulelog.log	记录业务规则日志
+    Request.log	记录请求日志
 
-获取Root日志服务
+##获取Root日志服务
 	ServiceFactory.getService(ILogService.class).getLogger("com.abc.xxx")
 #9.使用独立日志文件
+
 如果在应用中由于需要把一些信息记录到单独的日志文件当中，可以通过插件动态配置：
-ServiceFactory.getService(ILogService.class).getSpecicalLogger ("mylog.log")
+    ServiceFactory.getService(ILogService.class).getSpecicalLogger ("mylog.log")
 #10.使用Mybatis
-服务的配置和获取
+##服务的配置和获取
 首先要在Plugin类的构造函数中注册Mybatis的Mapper扩展：
 				ExtensionMybatisDasHelper.addMappingExtension(this,ICustomerMapper.class);
 然后，可以在需要的地方获取到Mybatis服务。
 	IMybatisService s = ServiceFactory.getService(IMybatisService.class);
-服务的使用
+##服务的使用
 	有两种方法使用Mybatis服务，我们更推荐使用方法2.
-	方法1：
+###方法1：
 可以通过openSession方法获取到Mybatis的SqlSession对象。使用这种方法，切记需要在用完以后关闭SqlSession。
 	IMybatisService s = ServiceFactory.getService(IMybatisService.class);
 	SqlSession sess = s.openSession();
 
-	方法2：
+###方法2：
 使用操作Mapper对象的模板方法，这样就不需要关闭SqlSession了。
 	IMybatisService s = ServiceFactory.getService(IMybatisService.class);
 	s.runWithMapper(ICustomerMapper.class,new IMapperHandler<ICustomerMapper>() {
@@ -216,9 +222,9 @@ ServiceFactory.getService(ILogService.class).getSpecicalLogger ("mylog.log")
 			}
 		});
 如果需要得到mapper中方法的返回值，可以这样写：
-IMybatisService s=ServiceFactory.getService(IMybatisService.class);
+     IMybatisService s=ServiceFactory.getService(IMybatisService.class);
 
-List list = s.returnWithMapper(ICustomerMapper.class, new IMapperHandlerForReturn<ICustomerMapper, List>() {
+     List list = s.returnWithMapper(ICustomerMapper.class, new IMapperHandlerForReturn<ICustomerMapper, List>() {
 			public List fetchResult(ICustomerMapper mapper) {
 				return mapper.listAll();
 			}
