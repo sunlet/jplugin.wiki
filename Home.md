@@ -315,4 +315,4 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 
 对于参数或者返回值是复杂类型的情况，采用Java的序列化处理。
 
-#14.[使用HTTP请求过滤器](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8HTTP%E8%AF%B7%E6%B1%82%E8%BF%87%E6%BB%A4%E5%99%A8)
+#[14.使用HTTP请求过滤器](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8HTTP%E8%AF%B7%E6%B1%82%E8%BF%87%E6%BB%A4%E5%99%A8)
