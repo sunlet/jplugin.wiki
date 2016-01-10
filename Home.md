@@ -173,10 +173,8 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 #[7.开发和使用业务规则服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E6%9C%8D%E5%8A%A1)
 
 #[8.使用日志](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E6%97%A5%E5%BF%97)
-#9.使用独立日志文件
 
-如果在应用中由于需要把一些信息记录到单独的日志文件当中，可以通过插件动态配置：
-    ServiceFactory.getService(ILogService.class).getSpecicalLogger ("mylog.log")
+#[9.使用独立日志文件](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E7%8B%AC%E7%AB%8B%E6%97%A5%E5%BF%97%E6%96%87%E4%BB%B6)
 
 #[10.使用Mybatis](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8Mybatis)
 
