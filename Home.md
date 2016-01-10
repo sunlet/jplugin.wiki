@@ -54,50 +54,56 @@ JPlugin借鉴Eclipse设计思想，引入到服务端（Server Side），希望�
 #3.相关配置文件
 ##数据库配置
 数据库配置文件部署以后发布在在WEB-INF/classes/config目录下面。
-#jdbc driver class name
-driverClassName=com.mysql.jdbc.Driver
-#the database url
-url=jdbc:mysql://localhost:3306/weapp?useUnicode=true&amp;characterEncoding=utf8
 
-dbuser=root
-dbpassword=toor
+    #jdbc driver class name
+    driverClassName=com.mysql.jdbc.Driver
+    #the database url
+    url=jdbc:mysql://localhost:3306/weapp?useUnicode=true&amp;characterEncoding=utf8
+    
+    dbuser=root
+    dbpassword=toor
+    
+    maxActive=100 
+    #max idle connections 
+    maxIdle=50
+    #max wait seconds till time out
+    maxWait=2000
 
-maxActive=100 
-#max idle connections 
-maxIdle=50
-#max wait seconds till time out
-maxWait=2000
-
-	日志配置
-		日志配置文件在  WEB-INF/classes/config/log4j.properties，默认配置如下，一般无需修改。另外，Jplugin体系支持专用的单独日志文件，请在后面“日志”章节查看。
+##日志配置
+日志配置文件在  WEB-INF/classes/config/log4j.properties，默认配置如下，一般无需修改。另外，Jplugin体系支持专用的单独日志文件，请在后面“日志”章节查看。
 	
-log4j.rootLogger=ERROR, root,stdout
-log4j.appender.root=org.apache.log4j.DailyRollingFileAppender
-log4j.appender.root.file=${work-dir}/logs/root
-log4j.appender.root.DatePattern='.'yyyy-MM-dd'.log'
-log4j.appender.root.layout=org.apache.log4j.PatternLayout
-log4j.appender.root.layout.ConversionPattern=%d %-5p %F %L - %m%n
+    log4j.rootLogger=ERROR, root,stdout
+    log4j.appender.root=org.apache.log4j.DailyRollingFileAppender
+    log4j.appender.root.file=${work-dir}/logs/root
+    log4j.appender.root.DatePattern='.'yyyy-MM-dd'.log'
+    log4j.appender.root.layout=org.apache.log4j.PatternLayout
+    log4j.appender.root.layout.ConversionPattern=%d %-5p %F %L - %m%n
+    
+    log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+    log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+    log4j.appender.stdout.layout.ConversionPattern=%p [%c] %m%n
+    
+##Plugin注册配置
+WEB-INF/classes/config/plugin.cfg文件注册一个或者多个Plugin类。在“Plugin与Plugin注册”章节有详细介绍。
 
-log4j.appender.stdout=org.apache.log4j.ConsoleAppender
-log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
-log4j.appender.stdout.layout.ConversionPattern=%p [%c] %m%n
-
-	Plugin注册配置
-		WEB-INF/classes/config/plugin.cfg文件注册一个或者多个Plugin类。在“Plugin与Plugin注册”章节有详细介绍。
 #4.Plugin与Plugin的注册
-	Plugin类及其作用
-	在JPlugin项目中，理论上所有代码都被分到不同的Plugin当中，在实际使用中，一个Plugin一般为Eclipse中一个Java项目。
-	每一个Plugin必须包含一个Plugin主类，该类继承自AbstractPlugin父类。Plugin主类为该Plugin在软件体系中的实际标识，在主类注册该Plugin的扩展点、扩展，提供该Plugin的优先级。
-系统级Plugin和用户级Plugin
-Plugin分两类：系统级Plugin、用户级Plugin。
-系统级Plugin为框架本身提供的Plugin。
-用户级Plugin为在应用中开发的Plugin。
-	系统级别Plugin的注册和加载
+##Plugin类及其作用
+
+在JPlugin项目中，理论上所有代码都被分到不同的Plugin当中，在实际使用中，一个Plugin一般为Eclipse中一个Java项目。
+
+每一个Plugin必须包含一个Plugin主类，该类继承自AbstractPlugin父类。Plugin主类为该Plugin在软件体系中的实际标识，在主类注册该Plugin的扩展点、扩展，提供该Plugin的优先级。
+
+##系统级Plugin和用户级Plugin
+Plugin分两类：系统级Plugin、用户级Plugin。系统级Plugin为框架本身提供的Plugin。用户级Plugin为在应用中开发的Plugin。
+
+##系统级别Plugin的注册和加载
 系统级Plugin无需注册，系统启动时自动加载。系统级Plugin的优先级都小于0（负数），所以一般会优先加载。
-	用户级Plugin的注册和加载
-	用户级Plugin需要在WEB-INF/classes/config/plugin.cfg文件中进行注册，这个文件中可以注册一个或者多个类，每一行代表一个类名称。比如：
+
+##用户级Plugin的注册和加载
+
+用户级Plugin需要在WEB-INF/classes/config/plugin.cfg文件中进行注册，这个文件中可以注册一个或者多个类，每一行代表一个类名称。比如：
 	
-com.hello.HelloPlugin
+    com.hello.HelloPlugin
 
 
 #5.Web控制器
