@@ -26,8 +26,7 @@ JPlugin借鉴Eclipse设计思想，引入到服务端（Server Side），希望�
 
 #[10.使用Mybatis](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8Mybatis)
 
-#11.使用Hiberinate
-	略，目前不要使用Hiberinate
+#11.使用Hiberinate(暂无文档）
 
 #[12.发布和使用Restful服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8Restful%E6%9C%8D%E5%8A%A1)
 
