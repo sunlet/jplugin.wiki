@@ -106,59 +106,7 @@ Plugin分两类：系统级Plugin、用户级Plugin。系统级Plugin为框架�
     com.hello.HelloPlugin
 
 
-#5.Web控制器
-
-Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的Web控制器，基础Web控制器和扩展Web控制器。
-
-##基础Web控制器
-
-基础Web控制器不需要继承任何父类，但是每个方法都需要传入HttpServletRequest和HttpServletResponse对象作为参数。下例支持 http://xxxxx/custbasic.do 访问：
-
-    Plugin.java这样写：
-    public class Plugin extends AbstractPlugin{
-	public Plugin(){
-			ExtensionWebHelper.addWebControllerExtension(this, "/custbasic", CustomerControllerBasic.class);
-	}
-	public void init() {
-	}
-	@Override
-	public int getPrivority() {
-		return 0;
-	}
-    }
-
-    CustomerControllerBasic.java：
-    public class CustomerControllerBasic {
-	public void list(HttpServletRequest req,HttpServletResponse res) {
-       。。。。。。
-	}
-    }
-
-##扩展Web控制器
-
-扩展Web控制器需要继承AbstractExController父类，每个方法都不需要参数。下例支持 http://xxxxx/list.do 访问：
-
-    Plugin.java这样写：
-    public class Plugin extends AbstractPlugin{
-	public Plugin(){
-            ExtensionWebHelper.addWebExControllerExtension(this, "/cust", CustomerController.class);
-	}
-	public void init() {
-	}
-	@Override
-	public int getPrivority() {
-		return 0;
-	}
-    }
-
-    CustomerControllerBasic.java：
-    public class CustomerControllerBasic extends AbstractExController{
-	
-	public void list() {
-         //可以调用getParam, getAttr,setAttr等父类方法
-         //可以调用renderJsp、renderJson等方法
-	}
-    }
+#[5.Web控制器](https://github.com/sunlet/jplugin/wiki/Web%E6%8E%A7%E5%88%B6%E5%99%A8)
 
 #6.开发和使用服务
 
