@@ -200,7 +200,8 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 
 如果在应用中由于需要把一些信息记录到单独的日志文件当中，可以通过插件动态配置：
     ServiceFactory.getService(ILogService.class).getSpecicalLogger ("mylog.log")
-#10.使用Mybatis
+
+#[10.使用Mybatis](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8Mybatis)
 
 #11.使用Hiberinate
 	略，目前不要使用Hiberinate
