@@ -207,42 +207,7 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 	略，目前不要使用Hiberinate
 
 #[12.发布和使用Restful服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8Restful%E6%9C%8D%E5%8A%A1)
-#13.发布和使用远程服务
-##远程服务说明
-	相对于Restfule的服务，远程服务可以通过JpluginClient进行更直接的调用，其体验就像调用本地方法，并且有更高的性能。
-##远程服务的发布
-假如有一个减法计算类如下
-    public class SubService {
-	public int sub (int a,int b){
-		return a-b;
-	}
-    }
-##发布远程服务，在Plugin类的构造函数中增加如下代码：
-    ExtensionWebHelper.addRemoteCallExtension(this, "/subRemote", SubService.class);
 
-
-##远程服务的调用
-
-调用远程服务需要依赖 jplugin-client 或者  jplugin-core. 并需要开发一个本地接口
-
-    public interface ISubService {
-	public int sub (int a,int b);
-    }
-
-调用代码如下：
-
-    public class SubRemoteClient {
-	public static void main(String[] args) {
-		Client<ISubService> client = ClientFactory.getThreadLocalClient(ISubService.class);
-		client.setServiceBaseUrl("http://localhost:8080/jplugin-study/subRemote/");
-		ISubService obj = client.getObject();
-		int ret = obj.sub(5, 3);
-		System.out.println("resuult = "+ret);
-	}
-    }
-
-##复杂类型处理规则
-
-对于参数或者返回值是复杂类型的情况，采用Java的序列化处理。
+#[13.发布和使用远程服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1)
 
 #[14.使用HTTP请求过滤器](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8HTTP%E8%AF%B7%E6%B1%82%E8%BF%87%E6%BB%A4%E5%99%A8)
