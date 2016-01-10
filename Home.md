@@ -16,20 +16,24 @@ JPlugin借鉴Eclipse设计思想，引入到服务端（Server Side），希望�
 
 #[5.Web控制器](https://github.com/sunlet/jplugin/wiki/Web%E6%8E%A7%E5%88%B6%E5%99%A8)
 
-#[6.开发和使用服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E6%9C%8D%E5%8A%A1)
+#[6.开发和使用业务规则服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E6%9C%8D%E5%8A%A1)
 
-#[7.开发和使用业务规则服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E6%9C%8D%E5%8A%A1)
+#[7.使用Mybatis](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8Mybatis)
 
-#[8.使用日志](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E6%97%A5%E5%BF%97)
+#[8.发布和使用Restful服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8Restful%E6%9C%8D%E5%8A%A1)
 
-#[9.使用独立日志文件](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E7%8B%AC%E7%AB%8B%E6%97%A5%E5%BF%97%E6%96%87%E4%BB%B6)
+#[9.发布和使用远程服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1)
 
-#[10.使用Mybatis](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8Mybatis)
+#[10.使用日志](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E6%97%A5%E5%BF%97)
 
-#11.使用Hiberinate(暂无文档）
+#[11.使用独立日志文件](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8%E7%8B%AC%E7%AB%8B%E6%97%A5%E5%BF%97%E6%96%87%E4%BB%B6)
 
-#[12.发布和使用Restful服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8Restful%E6%9C%8D%E5%8A%A1)
 
-#[13.发布和使用远程服务](https://github.com/sunlet/jplugin/wiki/%E5%8F%91%E5%B8%83%E5%92%8C%E4%BD%BF%E7%94%A8%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1)
+#[12.开发和使用服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E6%9C%8D%E5%8A%A1)
+
+
+
+#13.使用Hiberinate(暂无文档）
+
 
 #[14.使用HTTP请求过滤器](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8HTTP%E8%AF%B7%E6%B1%82%E8%BF%87%E6%BB%A4%E5%99%A8)
