@@ -170,22 +170,7 @@ Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的W
 ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFactory.getService(cls.getName(),cls);
 所以，鼓励把服务的实现和接口分离。然后，把注册的服务名字定位接口类的全名。如此就可以用 ServiceFactory.getService(接口类) 来获取服务了。
 
-#7.开发和使用业务规则服务
-##关于业务规则服务：
-	业务规则服务运行过程中被系统拦截，并增加事务和日志等必要内容，日志通过Annotation来标记。
-	业务规则服务必须有一个接口和实现类，接口中需要对每一个方法用@Rule的标记进行标记。一般有两种用法；
-	不进行事务控制：	@Rule
-	进行事务控制：	@Rule(methodType=TxType.REQUIRED)
-
-##业务规则服务注册：
-在Plugin类构造函数中加入代码片段：
-    ExtensionCtxHelper.addRuleExtension(this, ICustomerService.class.getName(), ICustomerService.class, CustomerServiceImpl.class);
-
-##业务规则服务使用：
-    ICustomerService svc = RuleServiceFactory.getRuleService(ICustomerService.class);
-
-##业务规则服务的日志记录：
-业务规则服务运行过程中，默认记录在日志：${tomcatdir}/nswork/logs/rulelog.log当中。记录了规则的执行、消耗的事件、事务有无完成等。
+#[7.开发和使用业务规则服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E6%9C%8D%E5%8A%A1)
 
 #8.使用日志
 ##日志文件说明
