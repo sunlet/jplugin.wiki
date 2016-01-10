@@ -278,27 +278,27 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 复杂类型处理规则
 对于复杂类型的参数或者返回值，都会序列化为标准的Json进行传递。比如 {name:”zhangsan”,age:1}
 #13.发布和使用远程服务
-远程服务说明
+##远程服务说明
 	相对于Restfule的服务，远程服务可以通过JpluginClient进行更直接的调用，其体验就像调用本地方法，并且有更高的性能。
-远程服务的发布
+##远程服务的发布
 假如有一个减法计算类如下
-public class SubService {
+    public class SubService {
 	public int sub (int a,int b){
 		return a-b;
 	}
-}
-发布远程服务，在Plugin类的构造函数中增加如下代码：
-ExtensionWebHelper.addRemoteCallExtension(this, "/subRemote", SubService.class);
+    }
+##发布远程服务，在Plugin类的构造函数中增加如下代码：
+    ExtensionWebHelper.addRemoteCallExtension(this, "/subRemote", SubService.class);
 
 
-远程服务的调用
-调用远程服务需要依赖 jplugin-client 或者  jplugin-core.
-并需要开发一个本地接口
-public interface ISubService {
+##远程服务的调用
+
+调用远程服务需要依赖 jplugin-client 或者  jplugin-core. 并需要开发一个本地接口
+    public interface ISubService {
 	public int sub (int a,int b);
-}
+    }
 调用代码如下：
-public class SubRemoteClient {
+    public class SubRemoteClient {
 	public static void main(String[] args) {
 		Client<ISubService> client = ClientFactory.getThreadLocalClient(ISubService.class);
 		client.setServiceBaseUrl("http://localhost:8080/jplugin-study/subRemote/");
@@ -306,8 +306,10 @@ public class SubRemoteClient {
 		int ret = obj.sub(5, 3);
 		System.out.println("resuult = "+ret);
 	}
-}
+    }
 
-复杂类型处理规则
+##复杂类型处理规则
+
 对于参数或者返回值是复杂类型的情况，采用Java的序列化处理。
+
 #14.[使用HTTP请求过滤器](https://github.com/sunlet/jplugin/wiki/%E4%BD%BF%E7%94%A8HTTP%E8%AF%B7%E6%B1%82%E8%BF%87%E6%BB%A4%E5%99%A8)
