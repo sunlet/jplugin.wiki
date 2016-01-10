@@ -294,10 +294,13 @@ ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFact
 ##远程服务的调用
 
 调用远程服务需要依赖 jplugin-client 或者  jplugin-core. 并需要开发一个本地接口
+
     public interface ISubService {
 	public int sub (int a,int b);
     }
+
 调用代码如下：
+
     public class SubRemoteClient {
 	public static void main(String[] args) {
 		Client<ISubService> client = ClientFactory.getThreadLocalClient(ISubService.class);
