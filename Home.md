@@ -108,15 +108,7 @@ Plugin分两类：系统级Plugin、用户级Plugin。系统级Plugin为框架�
 
 #[5.Web控制器](https://github.com/sunlet/jplugin/wiki/Web%E6%8E%A7%E5%88%B6%E5%99%A8)
 
-#6.开发和使用服务
-
-如果想发布一些Singleton的服务，并通过ServiceFacotory.getService()方法获取到，可以先在Plugin类中把服务扩展出去，然后所有的代码中都可以使用了：比如在Plugin类构造函数中加入如下代码片段：
-    ExtensionServiceHelper.addServiceExtension(this,”s1” , MyService.class);
-然后在需要的地方，就可以用ServiceFactory.getService("s1",MyService.class);
-
-##注意：
-ServiceFactory.getService(cls)的会最终实现为下面的代码：ServiceFactory.getService(cls.getName(),cls);
-所以，鼓励把服务的实现和接口分离。然后，把注册的服务名字定位接口类的全名。如此就可以用 ServiceFactory.getService(接口类) 来获取服务了。
+#[6.开发和使用服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E6%9C%8D%E5%8A%A1)
 
 #[7.开发和使用业务规则服务](https://github.com/sunlet/jplugin/wiki/%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E6%9C%8D%E5%8A%A1)
 
