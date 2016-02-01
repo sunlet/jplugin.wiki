@@ -3,12 +3,12 @@
 	<dependency>
 			<groupId>net.jplugin.mvn</groupId>
 			<artifactId>jplugin-core</artifactId>
-			<version>1.4.0-SNAPSHOT</version>
+			<version>1.4.1-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>net.jplugin.mvn</groupId>
 			<artifactId>jplugin-web</artifactId>
-			<version>1.4.0-SNAPSHOT</version>
+			<version>1.4.1-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>org.mybatis</groupId>
