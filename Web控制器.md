@@ -50,3 +50,7 @@ Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的W
          //可以调用renderJsp、renderJson等方法
 	}
     }
+##Web控制器中的事物控制
+ @Rule(methodType=TxType.REQUIRED)标记，可以让对应的方法之处事物控制，并对该方法启用业务规则的日志记录。
+ @Rule  标记，可以让对应的方法启用日志记录，但是不会启用事物控制。
+ 
