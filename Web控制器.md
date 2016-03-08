@@ -53,6 +53,13 @@ Web控制器提供一个类作为Web请求的源。JPlugin提供两种格式的W
 ##Web控制器中的事物控制
 
  @Rule(methodType=TxType.REQUIRED)标记，可以让对应的方法之处事物控制，并对该方法启用业务规则的日志记录。
+    
+       例如：下面的方法插入两条记录要么同时成功，要么同时失败。
+    	@Rule(methodType=TxType.REQUIRED)
+	public void approve(@Para(name = "appCode") String appCode, @Para(name = "result") String result) {
+           插入第一条记录。。。
+           插入第二条记录
+	}
 
  @Rule  标记，可以让对应的方法启用日志记录，但是不会启用事物控制。
  
