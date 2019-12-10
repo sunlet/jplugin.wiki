@@ -1,1 +1,0 @@
-你好，通过http方式访问按照文档中写的restful接口可以吗？我尝试写了一个restful接口发布到tomcat中去无法访问。
