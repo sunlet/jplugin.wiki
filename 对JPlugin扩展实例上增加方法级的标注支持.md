@@ -8,12 +8,9 @@
 
     public class Plugin{
        public Plugin(){ 
-            try{
-               getYourLock();
+
                ExtensionKernelHelper.addExtensionInterceptorExtension(this, LockIncept.class,null,EP_SERVICE,null,null , Lock.class);
-            }finally{
-               releaseYourLock();
-            }
+
             //xxxxxxx
        }
     }
@@ -23,8 +20,13 @@ public class LockInceptextends AbstractExtensionInterceptor {
  
     @Override
     protected Object execute(FilterChain fc, ExtensionInterceptorContext ctx) throws Throwable {
-       //拦截方法的操作可以从ctx当中获取到当前执行的方法等上下文信息
-       return fc.next(ctx)
+        try{
+           getYourLock();
+           //拦截方法的操作可以从ctx当中获取到当前执行的方法等上下文信息
+           return fc.next(ctx)
+        }finally{
+          releaseYourLock();
+        }
     }
 }
 
