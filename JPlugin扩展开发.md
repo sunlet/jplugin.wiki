@@ -1,15 +1,19 @@
        
 # 处理你自定义对象当中的RefXXX的引用关系
-   对于Jplugin容器管理的Bean，系统自动处理RefXXX引用关系。可以你自己new 出来的对象，默认不会自动处理。如果希望处理，执行以下操作：
+
+   对于Jplugin框架创建的Bean，系统启动时会自动处理RefXXX引用关系，自动为属性赋值。对于开发者自己new出来的对象，默认不会自动为属性赋值。如果希望处理RefXXX标注，执行以下操作：
 
    PluginEnvirement.getInstance().resolveRefAnnotation(object);
         
-   注意：在启动阶段，这个调用完毕以后相关Ref不会立即生效，但是会在后续阶段专门对属性赋值。
+   注意：在启动阶段，这个调用完毕以后相关Ref不会立即生效，但是后续会自动把值赋好。
 
-# 增加一个@RefXXX支持，或者属性上的标注支持，比如：想在JPlugin管理的Bean当中增加Spring的@AutoWire支持
+# 增加自定义的@RefXXX支持
 
+如果想增加一种@RefXXX标记，用以自动对属性赋值，比如：想在JPlugin增加Spring的@AutoWire支持
 
-* 步骤一：写一个实现类实现IAnnoForAttrHandler 接口，泛型是标注类。比如：下面是RefService的实现：
+* 步骤一：先写一个自己的标注类 RefABC（可以按需要命名）
+
+* 步骤二：写一个实现类实现IAnnoForAttrHandler 接口，泛型是标注类。比如：下面是RefService的实现：
     
         public class ServiceAttrAnnoHandler implements IAnnoForAttrHandler<RefService> {
         
@@ -54,7 +58,8 @@
         }
 
         补充说明：如果有必要可以实现接口的 另一个defualt方法 default Object  getValue(Object theObject,Class fieldType,Field f, T anno) ，可以获取到的信息更多一些。
-* 步骤二：在Plugin的构造函数当中，加入下面一句：
+
+* 步骤三：在Plugin的构造函数当中，加入下面一句：
     
         public Plugin(){
             ...
