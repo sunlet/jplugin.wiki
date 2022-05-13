@@ -68,6 +68,7 @@
         }
 
 # 增加扩展的对象Resolver
+    需要对容器管理的对象属性自动赋值，尽量用上面的方法“增加自定义的@RefXXX支持”，这样是最方便性能也最佳方式。特殊情况下，也可以增加一个Resolver，方法是在系统启动过程尽早调用以下方法：
   
     PluginEnvirement.getInstance().addObjectResolver(IObjectResolver r);
 
