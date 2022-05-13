@@ -67,6 +67,10 @@
             ...
         }
 
+# 增加扩展的对象Resolver
+  
+    PluginEnvirement.getInstance().addObjectResolver(IObjectResolver r);
+
 # 利用JPlugin的两阶段启动和其他系统集成
 
     和其他容器集成时，JPlugin的启动可以分成两阶段进行：第一阶段准备好所有JPlugin管理的扩展对象；第二阶段进行初始化。
