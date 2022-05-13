@@ -57,7 +57,7 @@
     
         public Plugin(){
             ...
-            ExtensionKernelHelper.addAnnoAttrHandlerExtension(this, AnnoForExtensionsHandler.class);
+            ExtensionKernelHelper.addAnnoAttrHandlerExtension(this, 步骤一的类名.class);
             ...
         }
 
