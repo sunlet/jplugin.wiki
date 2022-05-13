@@ -1,4 +1,4 @@
-有时候我们希望在JPlugin扩展实例上增加方法级的标注支持，比如对方法加锁@Lock，事务支持@Transactional。 这类需求可以通过Extension拦截器来实现ExtensionInterceptor。
+有时候我们希望在JPlugin扩展实例上增加方法级的标注支持，比如对方法加锁@Lock。 这类需求可以通过Extension拦截器来实现ExtensionInterceptor。
 
 假如你想增加标注@Lock
 
