@@ -1,9 +1,11 @@
 
         
-## 让你的JavaBean能处理RefXXX的引用关系
+## 处理你自定义对象当中的RefXXX的引用关系
+   对于Jplugin容器管理的Bean，系统自动处理RefXXX引用关系。可以你自己new 出来的对象，默认不会自动处理。如果希望处理，执行以下操作：
 
-        PluginEnvirement.getInstance().resolveRefAnnotation(object);
-        #注意：在启动阶段，这个调用完毕以后相关Ref不会立即生效，但是会在后续阶段专门对属性赋值。
+   PluginEnvirement.getInstance().resolveRefAnnotation(object);
+        
+   注意：在启动阶段，这个调用完毕以后相关Ref不会立即生效，但是会在后续阶段专门对属性赋值。
 
 ## 增加一个@RefXXX支持，或者属性上的标注支持，比如：想在JPlugin管理的Bean当中增加Spring的@AutoWire支持
 
