@@ -8,8 +8,12 @@
 
     public class Plugin{
        public Plugin(){ 
-            //xxxxxx
-            ExtensionKernelHelper.addExtensionInterceptorExtension(this, LockIncept.class,null,EP_SERVICE,null,null , Lock.class);
+            try{
+               getYourLock();
+               ExtensionKernelHelper.addExtensionInterceptorExtension(this, LockIncept.class,null,EP_SERVICE,null,null , Lock.class);
+            }finally{
+               releaseYourLock();
+            }
             //xxxxxxx
        }
     }
