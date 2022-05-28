@@ -1,4 +1,4 @@
-
+* [环境搭建](wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
 * [JPlugin Core 入门](wiki/JPlugin-Core-%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)
 * [JPlugin Das 入门](wiki/JPlugin-Das-%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)
 * [JPlugin MVC 入门](wiki/JPlugin-MVC-%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B)
