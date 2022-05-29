@@ -155,7 +155,7 @@ public class GreetService {
     }
 ```
 
-@BindService在运行时会定义一个以accessClass类名为Name的EP_SERVICE扩展点上的扩展。
+
 # 配置文件读取
 # 日志记录
 
