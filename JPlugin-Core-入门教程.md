@@ -195,3 +195,39 @@ name=ZhangSan
 ```
 # 日志记录
 
+## 日志引用方式
+用注解方式：
+```
+    import net.jplugin.core.log.api.RefLogger;
+
+    public class ClassA{
+       @RefLogger
+       Logger logger;
+    }
+```
+或者编码方式：
+```
+    import net.jplugin.core.log.api.LogFactory;
+    
+    public class ClassA{
+       Logger logger = LogFactory.getLogger(ClassA.class);
+    }
+```
+## log4j配置
+放在 config/log4j.config.properties  (也可以叫log4j.properties)
+默认配置文件如下，work-dir是可以使用的环境变量
+```
+log4j.rootLogger=ERROR, infoFile,stdout
+
+log4j.appender.infoFile=org.apache.log4j.RollingFileAppender
+log4j.appender.infoFile.file=${work-dir}/logs/app.elk.log
+log4j.appender.infoFile.maxFileSize=20MB
+log4j.appender.infoFile.maxBackupIndex=50
+log4j.appender.infoFile.Threshold=info 
+log4j.appender.infoFile.layout=org.apache.log4j.PatternLayout
+log4j.appender.infoFile.layout.ConversionPattern=%d [%t] %m - %n
+
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d [%t] [%-5p] %m - [%c.%L] %n
+```
