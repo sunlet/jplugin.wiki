@@ -71,7 +71,7 @@ public class Plugin extends AbstractPlugin {
 
 ```
 
-# 单例服务的定义和使用
+# 单例服务的定义和使用 @Service@RefService
 使用@BindService定义单例服务，这个单例服务可以通过RefService来引用，也可以通过ServiceFacotry.getService(...) 来获取。
 ## 简单使用
 对于以下@BindService定义
@@ -156,7 +156,8 @@ public class GreetService {
 ```
 
 
-# 配置文件读取
+# 配置文件读取 @RefConfig
+
 ## 配置文件的存放路径和命名
 配置文件需要存放在config目录当中，如果不了解config目录，请到【环境搭建与快速体验】一文中查看。
 配置文件命名需要为： 组名.config.properties，比如user.config.properties配置文件保存所有用户的配置， db.config.properties 保存数据库配置，等等。
@@ -193,7 +194,7 @@ name=ZhangSan
     }
 
 ```
-# 日志记录
+# 日志记录 @RefLogger
 
 ## 日志引用方式
 用注解方式：
