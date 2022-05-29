@@ -70,17 +70,41 @@ public class Plugin extends AbstractPlugin {
 }
 
 ```
-Plugin.java的更多高级说明：
-可通过实现一些方法，在Plugin生命周期插入一些行为，以下方法越靠前越早执行：
-* prepare，用以在所有的插件实例化以前做一些事情，这个必须是static无参，如果多个插件类都实现了这个方法，执行顺序由@PluginAnnotation的prepareSeq属性来设置。
-* afterPluginsContruct，Plugin构造后执行。
-* afterPluginsLoad，Plugin加载后执行。
-* onCreateServices，Plugin创建服务。
-* afterWire，扩展和扩展点连接后执行。
-* onDestroy，系统完成时触发，一般无需实现，特殊情况才用。
-```
-```
+
 # 单例服务的定义和使用
+使用@BindService定义单例服务，这个单例服务可以通过RefService来引用，也可以通过ServiceFacotry.getService(...) 来获取。
+## 简单使用
+对于以下@BindService定义
+```
+@BindService
+public class GreetService {
+    public String getGreeting(String name){
+        return "#################### Hello "+name;
+    }
+}
+
+```
+我们可以采用以下方式获得引用
+```
+    @RefService
+    GreetService greetService;
+```
+也可以通过以下方式获得应用：
+```
+  greetService = ServiceFactory.getService(GreetService.class);
+```
+## 使用accessClass属性
+如果BindService的类和RefService的类型不完全相同（一般会引用BindService的子类或接口），就需要设置BindService的accessClass属性。
+
+以下将无法正确获得引用
+```
+
+```
+正确的做法如下：
+```
+```
+
+@BindService在运行时会定义一个以accessClass类名为Name的EP_SERVICE扩展点上的扩展。
 # 配置文件读取
 # 日志记录
 
