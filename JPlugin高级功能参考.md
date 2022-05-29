@@ -17,3 +17,8 @@
 ```
 ## 编码式添加扩展和扩展点
 在Plugin.java构造函数中调用addExtension ,addExtensionPoint方法。
+# BindService RefService 的本质
+## @BindService的本质
+在运行时会定义一个EP_SERVICE扩展点上的扩展,这个扩展的Name是 以accessClass属性指定的类的全名称。
+## RefService的本质
+在运行时RefService会用RefService所注解的属性的类型的全名称去查找EP_SERVICE下面的的对应名称的扩展。
