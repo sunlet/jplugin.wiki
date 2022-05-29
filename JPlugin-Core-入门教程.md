@@ -4,20 +4,29 @@
 
 # 注解式开发
 虽然Jplugin支持用纯编码方式开发，新版本推荐使用注解来使用JPlugin。注解具有低侵入性、便捷等优点。
-JPlugin-core支持的注解：
+JPlugin-core支持的注解包括基础注解、插件式开发注解、拦截器注解、高级注解。
+
+基础注解是开发中常用的注解，包括插件注册、服务开发、配置、日志等，掌握基础注解，就能够按照传统方式完成日常开发需求。
+
+插件式开发注解，这些注解体现JPlugin的核心能力，让开发者开发出易扩展、低耦合的系统。
+
+拦截器注解，支持快捷开发针对JPlugin Extension的AOP拦截开发。
+
+高级注解。用以解决一些特殊需求。
+
 * 基础注解
   * @PluginAnnotation
   * @BindService
   * @RefService
   * @RefConfig
   * @RefLogger
-* 自定义扩展点注解
+* 插件式开发注解
   * @BindExtension
   * @BindExtensionPoint
 * 拦截器注解
   * @BindExtensionInterceptor
-* 高级注解
   * @SetExtensionPriority
+* 高级注解
   * @SetExtensionId
 
 
