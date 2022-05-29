@@ -98,10 +98,61 @@ public class GreetService {
 
 以下将无法正确获得引用
 ```
+    //定义接口
+    public interface IGreetService{
+        String getGreeting(String name);
+    }
 
+    //定义实现类，绑定服务
+    @BindService
+    public class GreetService implements IGreetService{
+        @Override
+        public String getGreeting(String name){
+            return "Hello "+name;
+        }
+    }
+
+    //!!!通过下面方法【获取不到】服务
+    public class Class1 {
+        void method1() {
+            ServiceFactory.getService(IGreetService.class);
+        }
+    }
+
+    //!!!通过下面方法也【获取不到】服务
+    public class Class2 {
+        @RefService
+        IGreetService service;
+    }
 ```
 正确的做法如下：
 ```
+  //定义接口
+    public interface IGreetService{
+        String getGreeting(String name);
+    }
+
+    //定义实现类，绑定服务，注意【accessClass】的使用
+    @BindService(accessClass = IGreetService.class)
+    public class GreetService implements IGreetService{
+        @Override
+        public String getGreeting(String name){
+            return "Hello "+name;
+        }
+    }
+
+    //通过下面方法【可以】获取到服务
+    public class Class1 {
+        void method1() {
+            ServiceFactory.getService(IGreetService.class);
+        }
+    }
+
+    //通过下面方法也【可以】获取到服务
+    public class Class2 {
+        @RefService
+        IGreetService service;
+    }
 ```
 
 @BindService在运行时会定义一个以accessClass类名为Name的EP_SERVICE扩展点上的扩展。
