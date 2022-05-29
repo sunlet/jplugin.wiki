@@ -36,8 +36,15 @@ JPlugin-core支持的注解包括基础注解、插件式开发注解、拦截�
   * @BindExtensionInterceptor
   * @SetExtensionPriority
 
-# 插件标识注解
-@PluginAnnotation
+# 插件标识注解@PluginAnnotation
+我们一般编写一个Plugin.java类，用@PluginAnnotation注解告诉框架这是一个插件类。类文件Plugin.java是通常的命名，但也不是必须的。Plugin.JAVA必须继承AbstractPlugin类。
+注意：插件的所有资源都要放在插件类的同级包或者下级包当中，否则对应的注解将不会被扫描到。
+
+插件类一般有三个方法需要关注：
+* 构造函数。必须是无参构造函数，如果采用编码式开发，一般在构造函数当中添加插件的扩展、扩展点。基于注解开发的情况下，插件类的很多能力都被父类AbstractPlugin完成了。
+* init方法。init方法用以实现插件的初始化。由于每一个扩展都可以实现net.jplugin.core.kernel.api.Initializable实现自己的初始化，所以这个init只在特殊的情况下需要实现。
+* getPriority方法。通过这个方法告诉系统它的启动优先级，数字越小越早启动。系统内置的插件优先级都是小于0的，所以总是先启动。如果B插件扩展了A插件的扩展点，那么B插件一定要在A插件以后启动。对于同级别的插件，系统会根据扩展情况自动推导启动顺序，所以这个一般也不用设置。
+
 
 ```
 ```
