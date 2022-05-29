@@ -157,5 +157,39 @@ public class GreetService {
 
 
 # 配置文件读取
+## 配置文件的存放路径和命名
+配置文件需要存放在config目录当中，如果不了解config目录，请到【环境搭建与快速体验】一文中查看。
+配置文件命名需要为： 组名.config.properties，比如user.config.properties配置文件保存所有用户的配置， db.config.properties 保存数据库配置，等等。
+如果有配置文件config/user.config.properties 内容如下：
+```
+name=ZhangSan
+
+```
+引用方式有以下两种，
+第一种，使用ConfigFactory
+```
+   import net.jplugin.core.config.api.ConfigFactory;
+   public class Class1{
+      ...
+
+      void method1(){
+         String name = ConfigFactory.getStringConfig("user.name");
+      }
+      ...
+   }
+```
+第二种，使用RefConfig
+```
+    public class Class1{
+
+       ...
+
+       @RefConfig(path = "user.name")
+       String userName;
+
+       ...
+    }
+
+```
 # 日志记录
 
