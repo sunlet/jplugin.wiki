@@ -45,9 +45,39 @@ JPlugin-core支持的注解包括基础注解、插件式开发注解、拦截�
 * **init方法**——init方法用以实现插件的初始化。由于每一个扩展都可以实现net.jplugin.core.kernel.api.Initializable实现自己的初始化，所以这个init只在特殊的情况下需要实现。
 * **getPriority方法**——通过这个方法告诉系统它的启动优先级，数字越小越早启动。系统内置的插件优先级都是小于0的，所以总是先启动。如果B插件扩展了A插件的扩展点，那么B插件一定要在A插件以后启动。对于同级别的插件，系统会根据扩展情况自动推导启动顺序，所以这个一般也不用设置。
 
+好了，上面一堆废话其实更多是原理性介绍，目前编码时不需要涉及太多，下面贴一个Plugin.java的例子：
 
 ```
+package jplugin.demo.helloworld;
+
+import net.jplugin.core.kernel.api.AbstractPlugin;
+import net.jplugin.core.kernel.api.PluginAnnotation;
+
+@PluginAnnotation
+public class Plugin extends AbstractPlugin {
+    public Plugin(){
+
+    }
+    @Override
+    public int getPrivority() {
+        return 0;
+    }
+
+    @Override
+    public void init() {
+        System.out.println("My Plugin Initing........");
+    }
+}
+
 ```
+Plugin.java的更多高级说明：
+可通过实现一些方法，在Plugin生命周期插入一些行为，以下方法越靠前越早执行：
+* prepare，用以在所有的插件实例化以前做一些事情，这个必须是static无参，如果多个插件类都实现了这个方法，执行顺序由@PluginAnnotation的prepareSeq属性来设置。
+* afterPluginsContruct，Plugin构造后执行。
+* afterPluginsLoad，Plugin加载后执行。
+* onCreateServices，Plugin创建服务。
+* afterWire，扩展和扩展点连接后执行。
+* onDestroy，系统完成时触发，一般无需实现，特殊情况才用。
 ```
 ```
 # 单例服务的定义和使用
